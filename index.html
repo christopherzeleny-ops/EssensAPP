@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+
+    <title>Was ess ma heut?</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-shell">
+        <header class="app-header">
+            <div class="app-titel">
+                <h1>Was ess ma heut?</h1>
+                <p>Speiseplan</p>
+            </div>
+        </header>
+
+        <main class="container">
+            <section
+                class="app-bereich"
+                id="wochenplanBereich"
+            >
+                <section
+                    class="wochen-navigation"
+                    aria-label="Woche auswählen"
+                >
+                    <button
+                        class="wochen-pfeil"
+                        id="vorherigeWoche"
+                        type="button"
+                        aria-label="Vorherige Woche"
+                    >
+                        ‹
+                    </button>
+
+                    <div class="wochen-info">
+                        <span
+                            class="wochen-label"
+                            id="wochenLabel"
+                        >
+                            Diese Woche
+                        </span>
+
+                        <strong id="kalenderwoche">
+                            KW
+                        </strong>
+
+                        <span id="wochenzeitraum">
+                            Zeitraum wird geladen
+                        </span>
+                    </div>
+
+                    <button
+                        class="wochen-pfeil"
+                        id="naechsteWoche"
+                        type="button"
+                        aria-label="Nächste Woche"
+                    >
+                        ›
+                    </button>
+                </section>
+
+                <section
+                    class="speiseplan-tabelle"
+                    aria-label="Speiseplan der Woche"
+                >
+                    <div
+                        class="wochenplan"
+                        id="wochenplan"
+                    ></div>
+                </section>
+
+                <section class="speiseplan-status">
+                    <div class="speiseplan-status-inhalt">
+                        <div
+                            class="speiseplan-status-symbol"
+                            id="speiseplanStatusSymbol"
+                        >
+                            !
+                        </div>
+
+                        <div class="speiseplan-status-text">
+                            <strong id="speiseplanStatusTitel">
+                                0 von 7 Tagen geplant
+                            </strong>
+
+                            <span id="speiseplanStatusBeschreibung">
+                                Noch 7 Tage ohne Gericht
+                            </span>
+                        </div>
+                    </div>
+
+                    <button
+                        class="einkaufsliste-erstellen-button"
+                        id="einkaufslisteErstellenButton"
+                        type="button"
+                    >
+                        🛒 Einkaufsliste
+                    </button>
+                </section>
+            </section>
+
+            <section
+                class="app-bereich unterseite"
+                id="gerichteBereich"
+                hidden
+            >
+                <div class="bereiche-kopf gerichte-kopf">
+                    <div>
+                        <p class="bereich-kleine-ueberschrift">
+                            Deine Sammlung
+                        </p>
+
+                        <h2>Gerichte</h2>
+
+                        <p class="bereich-beschreibung">
+                            Lege Gerichte mit Portionen, Zutaten,
+                            Mengen und Einheiten an.
+                        </p>
+                    </div>
+
+                    <button
+                        class="neues-gericht-button"
+                        id="neuesGerichtButton"
+                        type="button"
+                    >
+                        + Neues Gericht
+                    </button>
+                </div>
+
+                <div class="gerichte-werkzeuge">
+                    <input
+                        id="gerichteSuche"
+                        type="search"
+                        placeholder="Gericht suchen …"
+                        autocomplete="off"
+                    >
+
+                    <label class="inaktive-anzeigen">
+                        <input
+                            id="inaktiveGerichteAnzeigen"
+                            type="checkbox"
+                        >
+
+                        Deaktivierte anzeigen
+                    </label>
+                </div>
+
+                <div
+                    class="gerichte-verwaltung-liste"
+                    id="gerichteVerwaltungListe"
+                ></div>
+            </section>
+
+            <section
+                class="app-bereich unterseite"
+                id="einkaufslisteBereich"
+                hidden
+            >
+                <div class="bereiche-kopf">
+                    <div>
+                        <p class="bereich-kleine-ueberschrift">
+                            Für den Wocheneinkauf
+                        </p>
+
+                        <h2>Einkaufsliste</h2>
+
+                        <p class="bereich-beschreibung">
+                            Die automatische Einkaufsliste bauen wir
+                            im nächsten Schritt.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="leerer-bereich">
+                    <span class="leerer-bereich-symbol">
+                        🛒
+                    </span>
+
+                    <h3>Noch keine Einkaufsliste</h3>
+
+                    <p>
+                        Die Zutatenbasis ist nun vorbereitet.
+                    </p>
+                </div>
+            </section>
+
+            <section
+                class="app-bereich unterseite"
+                id="einstellungenBereich"
+                hidden
+            >
+                <div class="bereiche-kopf">
+                    <div>
+                        <p class="bereich-kleine-ueberschrift">
+                            Verwaltung
+                        </p>
+
+                        <h2>Optionen</h2>
+
+                        <p class="bereich-beschreibung">
+                            Hier kommen später Datensicherung und
+                            weitere Einstellungen hinein.
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <nav
+            class="hauptnavigation"
+            aria-label="Hauptnavigation"
+        >
+            <button
+                class="hauptnavigation-button aktiv"
+                id="wochenplanNavigation"
+                type="button"
+                aria-current="page"
+            >
+                <span class="nav-icon">▦</span>
+                <span>Wochenplan</span>
+            </button>
+
+            <button
+                class="hauptnavigation-button"
+                id="gerichteNavigation"
+                type="button"
+            >
+                <span class="nav-icon">🍴</span>
+                <span>Gerichte</span>
+            </button>
+
+            <button
+                class="hauptnavigation-button"
+                id="einkaufslisteNavigation"
+                type="button"
+            >
+                <span class="nav-icon">🛒</span>
+                <span>Einkaufsliste</span>
+            </button>
+
+            <button
+                class="hauptnavigation-button"
+                id="einstellungenNavigation"
+                type="button"
+            >
+                <span class="nav-icon">⚙</span>
+                <span>Optionen</span>
+            </button>
+        </nav>
+    </div>
+
+    <div
+        class="overlay"
+        id="bottomSheetHintergrund"
+    ></div>
+
+    <section
+        class="bottom-sheet"
+        id="gerichtBottomSheet"
+        aria-hidden="true"
+    >
+        <div class="bottom-sheet-griff"></div>
+
+        <div class="bottom-sheet-kopf">
+            <div>
+                <p class="bottom-sheet-kleine-ueberschrift">
+                    Gericht auswählen für
+                </p>
+
+                <h2 id="ausgewaehlterTag">
+                    Montag
+                </h2>
+            </div>
+
+            <button
+                class="bottom-sheet-schliessen"
+                id="bottomSheetSchliessen"
+                type="button"
+                aria-label="Auswahl schließen"
+            >
+                ✕
+            </button>
+        </div>
+
+        <div class="suchbereich">
+            <button
+                class="kein-gericht-button"
+                id="keinGerichtButton"
+                type="button"
+            >
+                Kein Gericht auswählen
+            </button>
+
+            <input
+                id="gerichtSuche"
+                type="search"
+                placeholder="Gericht suchen …"
+                autocomplete="off"
+            >
+        </div>
+
+        <div
+            class="gericht-liste"
+            id="gerichtListe"
+        ></div>
+    </section>
+
+    <section
+        class="gericht-editor"
+        id="gerichtEditor"
+        aria-hidden="true"
+    >
+        <div class="editor-kopf">
+            <div>
+                <p class="bottom-sheet-kleine-ueberschrift">
+                    Gericht verwalten
+                </p>
+
+                <h2 id="editorTitel">
+                    Neues Gericht
+                </h2>
+            </div>
+
+            <button
+                class="bottom-sheet-schliessen"
+                id="editorSchliessen"
+                type="button"
+                aria-label="Editor schließen"
+            >
+                ✕
+            </button>
+        </div>
+
+        <form id="gerichtFormular">
+            <label class="formular-feld">
+                <span>Name des Gerichts</span>
+
+                <input
+                    id="gerichtName"
+                    type="text"
+                    maxlength="80"
+                    required
+                    placeholder="z. B. Spaghetti Bolognese"
+                >
+            </label>
+
+            <label class="formular-feld klein">
+                <span>Rezept für Personen</span>
+
+                <input
+                    id="gerichtPortionen"
+                    type="number"
+                    min="1"
+                    max="30"
+                    step="1"
+                    value="4"
+                    required
+                >
+            </label>
+
+            <div class="zutaten-kopf">
+                <div>
+                    <h3>Zutaten</h3>
+
+                    <p>
+                        Menge, Einheit und Zutatenname eintragen.
+                    </p>
+                </div>
+
+                <button
+                    class="sekundaer-button"
+                    id="zutatHinzufuegen"
+                    type="button"
+                >
+                    + Zutat
+                </button>
+            </div>
+
+            <div
+                class="zutaten-liste"
+                id="zutatenListe"
+            ></div>
+
+            <p
+                class="formular-fehler"
+                id="formularFehler"
+                hidden
+            ></p>
+
+            <div class="editor-aktionen">
+                <button
+                    class="loeschen-button"
+                    id="gerichtDeaktivieren"
+                    type="button"
+                    hidden
+                >
+                    Gericht deaktivieren
+                </button>
+
+                <button
+                    class="primaer-button"
+                    type="submit"
+                >
+                    Gericht speichern
+                </button>
+            </div>
+        </form>
+    </section>
+
+    <script src="gerichte.js"></script>
+    <script src="speicher.js"></script>
+    <script src="script.js"></script>
+    <script src="navigation.js"></script>
+</body>
+</html>
